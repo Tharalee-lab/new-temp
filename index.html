@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duno Studio — We Build Brands That Move Business</title>
+  <meta name="description" content="Strategy, identity, websites, and growth engines crafted to position ambitious companies for measurable scale." />
+
+  <!-- Google Fonts: Instrument Serif (Editorial Display) + Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#6338F7',
+              hover: '#4F25E0',
+              light: '#F3EFFF',
+              tint: '#F5F2FF',
+              border: '#DFD6FE',
+            },
+            coral: {
+              DEFAULT: '#FF5E62',
+              light: '#FFF1F1',
+              border: '#FFD4D5',
+            },
+            emerald: {
+              DEFAULT: '#00B894',
+              light: '#ECFDF8',
+              border: '#B8F3E4',
+            },
+            amber: {
+              DEFAULT: '#F59E0B',
+              light: '#FFFBEB',
+              border: '#FDE68A',
+            },
+            obsidian: {
+              DEFAULT: '#141729',
+              card: '#1B1F38',
+              border: '#2B3156',
+            },
+            surface: {
+              DEFAULT: '#FFFFFF',
+              subtle: '#FAFAFC',
+              muted: '#F3F4F8',
+            },
+            ink: {
+              DEFAULT: '#111322',
+              secondary: '#5A6075',
+              muted: '#848A9E',
+            }
+          },
+          boxShadow: {
+            'hairline': '0 1px 2px 0 rgba(17, 19, 34, 0.03)',
+            'card': '0 4px 20px -4px rgba(17, 19, 34, 0.05), 0 1px 3px 0 rgba(17, 19, 34, 0.02)',
+            'card-hover': '0 22px 44px -12px rgba(17, 19, 34, 0.11), 0 4px 16px -2px rgba(99, 56, 247, 0.10)',
+            'brand-glow': '0 10px 30px -6px rgba(99, 56, 247, 0.45)',
+            'glass': '0 12px 32px -4px rgba(20, 23, 41, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #111322;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-display {
+      font-family: 'Instrument Serif', Georgia, serif;
+      letter-spacing: -0.022em;
+    }
+
+    /* Multi-Stop Prism Spectrum Hairline */
+    .prism-line {
+      background: linear-gradient(90deg, #6338F7 0%, #D946EF 28%, #FF5E62 55%, #F59E0B 78%, #00B894 100%);
+    }
+
+    /* Prism Gradient Text Highlight */
+    .prism-text {
+      background: linear-gradient(120deg, #6338F7 0%, #C026D3 45%, #FF5E62 85%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Multi-Hue Ambient Hero Aura */
+    .hero-prism-aura {
+      background:
+        radial-gradient(45% 50% at 80% 30%, rgba(99, 56, 247, 0.09) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(40% 45% at 62% 72%, rgba(255, 94, 98, 0.07) 0%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(35% 40% at 18% 25%, rgba(245, 158, 11, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    /* Obsidian Aurora Spotlight */
+    .obsidian-aurora {
+      background:
+        radial-gradient(50% 60% at 18% 35%, rgba(99, 56, 247, 0.28) 0%, rgba(20, 23, 41, 0) 100%),
+        radial-gradient(45% 55% at 85% 25%, rgba(217, 70, 239, 0.18) 0%, rgba(20, 23, 41, 0) 100%),
+        radial-gradient(45% 50% at 75% 85%, rgba(6, 182, 212, 0.16) 0%, rgba(20, 23, 41, 0) 100%);
+    }
+
+    /* Animated Prism Banner */
+    @keyframes prismShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-prism-banner {
+      background: linear-gradient(125deg, #4F25E0 0%, #6338F7 28%, #B832D6 56%, #FF5E62 84%, #F59E0B 100%);
+      background-size: 220% 220%;
+      animation: prismShift 14s ease infinite;
+    }
+
+    /* Smooth Accordion Transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      opacity: 0;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Fast Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden selection:bg-brand/15 selection:text-brand">
+
+  <!-- ==================== 1. STICKY GLASSMORPHIC TOP NAVBAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-xl transition-all duration-300 relative">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Duno Studio SVG Geometric Mark -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand via-fuchsia-600 to-coral flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform duration-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M5 4.5h6.5a7.5 7.5 0 0 1 0 15H5v-15z" />
+            <circle cx="18" cy="6" r="1.6" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="text-[17px] font-bold tracking-tight text-ink">Duno Studio</span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-[13.5px] font-medium text-ink-secondary">
+        <a href="#services" class="hover:text-ink transition-colors py-1">Services</a>
+        <a href="#work" class="hover:text-ink transition-colors py-1">Work</a>
+        <a href="#about" class="hover:text-ink transition-colors py-1">About</a>
+        <a href="#process" class="hover:text-ink transition-colors py-1">Process</a>
+        <a href="#insights" class="hover:text-ink transition-colors py-1">Insights</a>
+      </nav>
+
+      <!-- Right Glowing Violet-to-Magenta CTA + Mobile Drawer Trigger -->
+      <div class="flex items-center gap-3">
+        <button onclick="openModal('call')" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand to-fuchsia-600 hover:from-brand-hover hover:to-fuchsia-700 text-white text-[13.5px] font-semibold shadow-brand-glow transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+          Book a Call
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-[#E6E8F0] text-ink hover:bg-surface-subtle transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Multi-Stop Prism Spectrum Hairline -->
+    <div class="h-[2px] w-full prism-line opacity-85"></div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-[#E6E8F0] px-6 py-5">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-ink-secondary">
+        <a href="#services" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-surface-subtle hover:text-ink">Services</a>
+        <a href="#work" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-surface-subtle hover:text-ink">Work</a>
+        <a href="#about" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-surface-subtle hover:text-ink">About</a>
+        <a href="#process" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-surface-subtle hover:text-ink">Process</a>
+        <a href="#insights" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-surface-subtle hover:text-ink">Insights</a>
+        <a href="#contact" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-surface-subtle hover:text-ink">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative hero-prism-aura pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Eyebrow Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-light border border-brand-border">
+              <span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-brand to-coral animate-pulse"></span>
+              <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand">DIGITAL BRAND &amp; GROWTH STUDIO</span>
+            </div>
+
+            <!-- Display Headline with Prism Accent on 'Move' -->
+            <h1 class="font-display text-[50px] sm:text-[64px] lg:text-[70px] leading-[1.02] text-ink font-normal">
+              We Build Brands That <span class="prism-text italic pr-1">Move</span> Business.
+            </h1>
+
+            <!-- Body Copy -->
+            <p class="text-[16px] sm:text-[17.5px] leading-[1.66] text-ink-secondary max-w-xl">
+              Strategy, identity, websites, and growth engines crafted to position ambitious companies for measurable scale.
+            </p>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div class="pt-1 flex flex-wrap items-center gap-3.5">
+              <button onclick="openModal('brief')" class="px-7 py-3.5 rounded-lg bg-gradient-to-r from-brand to-fuchsia-600 hover:from-brand-hover hover:to-fuchsia-700 text-white text-[14.5px] font-semibold shadow-brand-glow transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                Start a Project
+              </button>
+              <a href="#work" class="px-6 py-3.5 rounded-lg border border-[#E6E8F0] hover:border-brand/40 bg-white text-ink text-[14.5px] font-semibold shadow-hairline transition-all duration-200 inline-flex items-center gap-2 group">
+                <span>View Selected Work</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+
+            <!-- Overlapping Client Avatars + Social Proof Badge -->
+            <div class="pt-4 border-t border-[#ECEEF5] flex flex-wrap items-center gap-4">
+              <div class="flex -space-x-2.5">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Startup founder" class="w-9 h-9 rounded-full object-cover ring-2 ring-white" />
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Startup founder" class="w-9 h-9 rounded-full object-cover ring-2 ring-white" />
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Startup founder" class="w-9 h-9 rounded-full object-cover ring-2 ring-white" />
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Startup founder" class="w-9 h-9 rounded-full object-cover ring-2 ring-white" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-1 text-amber">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <span class="text-xs font-bold text-ink ml-1">5.0</span>
+                </div>
+                <p class="text-[13px] font-medium text-ink-secondary">Trusted by 40+ ambitious startups &amp; scale-ups</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Elevated Rounded Showcase Frame -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#F3EFFF] via-[#FFF1F1] to-[#FFFBEB] p-3 sm:p-4 border border-[#E6E8F0] shadow-card group">
+              <div class="relative aspect-[4/4.35] rounded-2xl overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.src='https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85'"
+                  alt="Apothecary skincare branding bottles on warm travertine and linen"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <!-- Floating Studio Metric Pill -->
+                <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-white/92 backdrop-blur-xl border border-white/80 rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-glass">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-coral text-white flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-brand">Flagship Brand System</p>
+                      <p class="text-xs sm:text-sm font-bold text-ink">+142% Avg. Conversion Lift</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-light border border-emerald-border text-emerald text-[11px] font-bold">Verified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SOCIAL PROOF LOGO STRIP ==================== -->
+    <section class="py-11 border-y border-[#E6E8F0] bg-surface-subtle">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="text-center text-[11px] font-bold tracking-[0.18em] uppercase text-ink-muted mb-8">
+          TRUSTED BY FAST-MOVING TEAMS
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 items-center justify-items-center text-ink/75">
+          <!-- 1. Veloce -->
+          <div class="flex items-center gap-2 hover:text-brand transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 4.5L12 20l8.5-15.5h-4.4L12 12.2 7.9 4.5H3.5z"/></svg>
+            <span class="font-bold tracking-tight text-[15.5px]">VELOCE</span>
+          </div>
+          <!-- 2. Aether -->
+          <div class="flex items-center gap-2 hover:text-fuchsia-600 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 19 2 19"/><circle cx="12" cy="14" r="2.2" fill="#FAFAFC"/></svg>
+            <span class="font-bold tracking-tight text-[15.5px]">Aether</span>
+          </div>
+          <!-- 3. Solis -->
+          <div class="flex items-center gap-2 hover:text-coral transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            <span class="font-bold tracking-tight text-[15.5px]">Solis</span>
+          </div>
+          <!-- 4. Kinetix -->
+          <div class="flex items-center gap-2 hover:text-emerald transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg>
+            <span class="font-bold tracking-tight text-[15.5px]">Kinetix</span>
+          </div>
+          <!-- 5. Monograph -->
+          <div class="flex items-center gap-2 hover:text-amber transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h4l4 6.5L16 5h4v14h-3.5v-8l-4.5 6.8L7.5 11v8H4V5z"/></svg>
+            <span class="font-bold tracking-tight text-[15.5px]">Monograph</span>
+          </div>
+          <!-- 6. Lumina -->
+          <div class="flex items-center gap-2 hover:text-brand transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M7 17L17 7"/></svg>
+            <span class="font-bold tracking-tight text-[15.5px]">Lumina</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CAPABILITIES & SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-brand">SERVICES</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-ink mt-2.5">
+            Focused services for every stage of growth.
+          </h2>
+          <p class="text-[15.5px] text-ink-secondary leading-relaxed mt-3.5">
+            From foundational brand positioning to high-converting digital products and scalable acquisition.
+          </p>
+        </div>
+
+        <!-- 4 Full-Width Colour-Coded Interactive Service Cards -->
+        <div class="rounded-3xl border border-[#E6E8F0] bg-surface-subtle/60 p-3 sm:p-4 space-y-3.5 reveal shadow-card">
+          <!-- 01 Brand & Identity (Electric Indigo #6338F7) -->
+          <div class="group bg-white rounded-2xl border border-[#E6E8F0] hover:border-brand/50 p-6 sm:p-7 transition-all duration-300 hover:shadow-card-hover flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand"></div>
+            <div class="flex items-start gap-4 sm:gap-5 max-w-2xl">
+              <span class="shrink-0 w-10 h-10 rounded-xl bg-brand-light border border-brand-border text-brand font-bold text-xs flex items-center justify-center mt-0.5">01</span>
+              <div>
+                <h3 class="text-[19px] font-bold text-ink group-hover:text-brand transition-colors">Brand &amp; Identity</h3>
+                <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-1.5">
+                  Positioning, verbal identity, visual systems, and comprehensive brand guidelines built for category leadership.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3.5">
+                  <span class="px-2.5 py-1 rounded-md bg-brand-light border border-brand-border text-[11.5px] font-semibold text-brand">Brand Strategy</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">Visual Identity</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">Design Guidelines</span>
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0 pl-14 lg:pl-0">
+              <button onclick="openDetailModal('service', 0)" class="px-5 py-2.5 rounded-full bg-brand hover:bg-brand-hover text-white text-[13px] font-semibold shadow-sm transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer">
+                <span>Learn more</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 02 Website & Digital Experience (Sunset Coral #FF5E62) -->
+          <div class="group bg-white rounded-2xl border border-[#E6E8F0] hover:border-coral/50 p-6 sm:p-7 transition-all duration-300 hover:shadow-card-hover flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-coral"></div>
+            <div class="flex items-start gap-4 sm:gap-5 max-w-2xl">
+              <span class="shrink-0 w-10 h-10 rounded-xl bg-coral-light border border-coral-border text-coral font-bold text-xs flex items-center justify-center mt-0.5">02</span>
+              <div>
+                <h3 class="text-[19px] font-bold text-ink group-hover:text-coral transition-colors">Website &amp; Digital Experience</h3>
+                <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-1.5">
+                  High-craft marketing websites, design systems, and interactive web applications engineered for speed and conversion.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3.5">
+                  <span class="px-2.5 py-1 rounded-md bg-coral-light border border-coral-border text-[11.5px] font-semibold text-coral">Marketing Flagships</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">Interactive Motion</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">Frontend Engineering</span>
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0 pl-14 lg:pl-0">
+              <button onclick="openDetailModal('service', 1)" class="px-5 py-2.5 rounded-full bg-coral hover:opacity-90 text-white text-[13px] font-semibold shadow-sm transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer">
+                <span>Learn more</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 03 Product Design & UI/UX (Emerald Teal #00B894) -->
+          <div class="group bg-white rounded-2xl border border-[#E6E8F0] hover:border-emerald/50 p-6 sm:p-7 transition-all duration-300 hover:shadow-card-hover flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald"></div>
+            <div class="flex items-start gap-4 sm:gap-5 max-w-2xl">
+              <span class="shrink-0 w-10 h-10 rounded-xl bg-emerald-light border border-emerald-border text-emerald font-bold text-xs flex items-center justify-center mt-0.5">03</span>
+              <div>
+                <h3 class="text-[19px] font-bold text-ink group-hover:text-emerald transition-colors">Product Design &amp; UI/UX</h3>
+                <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-1.5">
+                  User-centered SaaS interfaces, onboarding flows, and scalable component libraries that turn complex workflows intuitive.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3.5">
+                  <span class="px-2.5 py-1 rounded-md bg-emerald-light border border-emerald-border text-[11.5px] font-semibold text-emerald">SaaS Product UI</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">Component Libraries</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">User Flows</span>
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0 pl-14 lg:pl-0">
+              <button onclick="openDetailModal('service', 2)" class="px-5 py-2.5 rounded-full bg-emerald hover:opacity-90 text-white text-[13px] font-semibold shadow-sm transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer">
+                <span>Learn more</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 04 Growth & Acquisition (Golden Amber #F59E0B) -->
+          <div class="group bg-white rounded-2xl border border-[#E6E8F0] hover:border-amber/50 p-6 sm:p-7 transition-all duration-300 hover:shadow-card-hover flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber"></div>
+            <div class="flex items-start gap-4 sm:gap-5 max-w-2xl">
+              <span class="shrink-0 w-10 h-10 rounded-xl bg-amber-light border border-amber-border text-amber font-bold text-xs flex items-center justify-center mt-0.5">04</span>
+              <div>
+                <h3 class="text-[19px] font-bold text-ink group-hover:text-amber transition-colors">Growth &amp; Acquisition</h3>
+                <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-1.5">
+                  Performance landing pages, conversion rate optimization, and full-funnel growth systems that compound revenue.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3.5">
+                  <span class="px-2.5 py-1 rounded-md bg-amber-light border border-amber-border text-[11.5px] font-semibold text-amber-700">Conversion Optimization</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">Landing Systems</span>
+                  <span class="px-2.5 py-1 rounded-md bg-surface-subtle border border-[#E6E8F0] text-[11.5px] font-medium text-ink-secondary">Funnel Analytics</span>
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0 pl-14 lg:pl-0">
+              <button onclick="openDetailModal('service', 3)" class="px-5 py-2.5 rounded-full bg-amber hover:opacity-90 text-white text-[13px] font-semibold shadow-sm transition-all duration-200 inline-flex items-center gap-1.5 cursor-pointer">
+                <span>Learn more</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SELECTED WORK PORTFOLIO GRID ==================== -->
+    <section id="work" class="py-20 sm:py-28 bg-surface-subtle border-y border-[#E6E8F0]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-coral">SELECTED WORK</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-ink mt-2.5">
+            Selected strategic projects across consumer, B2B, product, and growth.
+          </h2>
+          <p class="text-[15.5px] text-ink-secondary leading-relaxed mt-3.5">
+            A curated look at how strategy, design, and engineering come together to drive commercial impact.
+          </p>
+        </div>
+
+        <!-- 3 Rich Case Study Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Card 1: Veloce Analytics -->
+          <article class="reveal group bg-white rounded-2xl border border-[#E6E8F0] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col">
+            <div class="aspect-[16/12] overflow-hidden bg-[#101424] relative">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85"
+                alt="Veloce Analytics dark SaaS dashboard"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-brand text-white text-[11px] font-semibold shadow-sm">
+                4.2x Conversion Lift
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand bg-brand-light px-2.5 py-1 rounded-md">
+                  B2B SAAS · WEB &amp; PRODUCT
+                </span>
+                <h3 class="text-[20px] font-bold text-ink mt-3 group-hover:text-brand transition-colors">
+                  Veloce Analytics
+                </h3>
+                <p class="text-[14px] text-ink-secondary leading-relaxed mt-2">
+                  Reimagined the core analytics platform and marketing site, lifting enterprise demo conversions by 4.2x.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-[#ECEEF5]">
+                <button onclick="openDetailModal('case', 0)" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-brand transition-colors cursor-pointer">
+                  <span>Explore Case Study</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Aether Cloud -->
+          <article class="reveal group bg-white rounded-2xl border border-[#E6E8F0] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col">
+            <div class="aspect-[16/12] overflow-hidden bg-[#141729] relative">
+              <img
+                src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1000&q=85"
+                alt="Aether Cloud iridescent 3D compute visual"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-fuchsia-600 text-white text-[11px] font-semibold shadow-sm">
+                $28M Series A
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[10.5px] font-bold uppercase tracking-[0.12em] text-fuchsia-700 bg-fuchsia-50 px-2.5 py-1 rounded-md">
+                  AI INFRASTRUCTURE · BRAND &amp; WEB
+                </span>
+                <h3 class="text-[20px] font-bold text-ink mt-3 group-hover:text-fuchsia-600 transition-colors">
+                  Aether Cloud
+                </h3>
+                <p class="text-[14px] text-ink-secondary leading-relaxed mt-2">
+                  Built a category-defining brand identity and interactive documentation experience ahead of their $28M Series A.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-[#ECEEF5]">
+                <button onclick="openDetailModal('case', 1)" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-fuchsia-600 transition-colors cursor-pointer">
+                  <span>Explore Case Study</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Solis Botanicals -->
+          <article class="reveal group bg-white rounded-2xl border border-[#E6E8F0] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col">
+            <div class="aspect-[16/12] overflow-hidden bg-[#EAE2D6] relative">
+              <img
+                src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85"
+                alt="Solis Botanicals editorial skincare packaging"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-coral text-white text-[11px] font-semibold shadow-sm">
+                2.0x Retention
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[10.5px] font-bold uppercase tracking-[0.12em] text-coral bg-coral-light px-2.5 py-1 rounded-md">
+                  CONSUMER D2C · IDENTITY &amp; STOREFRONT
+                </span>
+                <h3 class="text-[20px] font-bold text-ink mt-3 group-hover:text-coral transition-colors">
+                  Solis Botanicals
+                </h3>
+                <p class="text-[14px] text-ink-secondary leading-relaxed mt-2">
+                  Crafted packaging, art direction, and a headless storefront that doubled repeat customer retention.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-[#ECEEF5]">
+                <button onclick="openDetailModal('case', 2)" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-coral transition-colors cursor-pointer">
+                  <span>Explore Case Study</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- View all projects action -->
+        <div class="text-center mt-11">
+          <button onclick="openDetailModal('case', 0)" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white border border-[#E6E8F0] hover:border-brand text-[13.5px] font-semibold text-ink hover:text-brand transition-colors cursor-pointer">
+            <span>View all projects</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CLIENT RESULTS SPOTLIGHT ON DEEP OBSIDIAN (#141729) ==================== -->
+    <section class="relative py-20 sm:py-28 bg-obsidian obsidian-aurora text-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-cyan-300">CLIENT RESULTS</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-white mt-2.5">
+            Measurable outcomes, not vanity metrics.
+          </h2>
+        </div>
+
+        <!-- Asymmetric 2-Column Metric Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <!-- Left Vibrant Gradient Feature Card -->
+          <div class="lg:col-span-6 reveal rounded-3xl bg-gradient-to-br from-brand via-fuchsia-600 to-coral p-8 sm:p-10 flex flex-col justify-between shadow-brand-glow relative overflow-hidden">
+            <div class="absolute -right-14 -bottom-14 w-56 h-56 rounded-full bg-white/10 pointer-events-none"></div>
+
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11.5px] font-bold tracking-wide text-white mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                98/100 Lighthouse Score
+              </span>
+
+              <h3 class="font-display text-[36px] sm:text-[44px] leading-[1.08] text-white">
+                +310% Organic Pipeline Growth &amp; 4.2x Conversion Lift for Veloce Analytics
+              </h3>
+
+              <p class="text-[15.5px] text-white/85 leading-relaxed mt-4">
+                Full-stack brand repositioning, sub-second product marketing architecture, and interactive self-serve onboarding delivered in a unified 8-week flagship build.
+              </p>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-white/20 flex items-center justify-between gap-4 relative z-10">
+              <div class="flex items-center gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80"
+                  alt="Elena Rostova"
+                  class="w-10 h-10 rounded-full object-cover ring-2 ring-white/35"
+                />
+                <div>
+                  <p class="font-bold text-sm text-white">Elena Rostova</p>
+                  <p class="text-xs text-white/80">CMO, Veloce Analytics</p>
+                </div>
+              </div>
+              <button onclick="openDetailModal('case', 0)" class="px-4 py-2 rounded-lg bg-white text-brand text-xs font-bold hover:bg-white/90 transition-colors cursor-pointer">
+                Read Case →
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Stacked Frosted Glass Metric Cards -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+            <!-- Metric 1 -->
+            <div class="reveal bg-obsidian-card/90 backdrop-blur-md border border-obsidian-border hover:border-cyan-400/50 rounded-2xl p-6 sm:p-7 transition-colors flex items-center justify-between gap-6">
+              <div>
+                <p class="font-display text-[40px] sm:text-[46px] leading-none text-cyan-300">6 weeks</p>
+                <p class="text-[16px] font-semibold text-white mt-2">average flagship launch timeline</p>
+                <p class="text-xs text-white/60 mt-1">From discovery blueprint to production deployment.</p>
+              </div>
+              <span class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center shrink-0 font-bold text-sm">
+                01
+              </span>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="reveal bg-obsidian-card/90 backdrop-blur-md border border-obsidian-border hover:border-fuchsia-400/50 rounded-2xl p-6 sm:p-7 transition-colors flex items-center justify-between gap-6">
+              <div>
+                <p class="font-display text-[40px] sm:text-[46px] leading-none text-fuchsia-300">$180M+</p>
+                <p class="text-[16px] font-semibold text-white mt-2">follow-on capital raised by client partners</p>
+                <p class="text-xs text-white/60 mt-1">Across Seed, Series A, and Series B growth rounds.</p>
+              </div>
+              <span class="w-11 h-11 rounded-2xl bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-300 flex items-center justify-center shrink-0 font-bold text-sm">
+                02
+              </span>
+            </div>
+
+            <!-- Metric 3 -->
+            <div class="reveal bg-obsidian-card/90 backdrop-blur-md border border-obsidian-border hover:border-emerald-400/50 rounded-2xl p-6 sm:p-7 transition-colors flex items-center justify-between gap-6">
+              <div>
+                <p class="font-display text-[40px] sm:text-[46px] leading-none text-emerald-300">94%</p>
+                <p class="text-[16px] font-semibold text-white mt-2">client retention across multi-quarter engagements</p>
+                <p class="text-xs text-white/60 mt-1">Embedded senior partners shipping continuously.</p>
+              </div>
+              <span class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0 font-bold text-sm">
+                03
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. WHY DUNO STUDIO INTERACTIVE ACCORDION ==================== -->
+    <section id="about" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-brand">WHY DUNO STUDIO</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-ink mt-2.5">
+            Built for Ambitious Businesses.
+          </h2>
+          <p class="text-[15.5px] text-ink-secondary leading-relaxed mt-3.5">
+            We bridge the gap between high-level brand strategy and crisp, modern execution.
+          </p>
+        </div>
+
+        <!-- 4 Expandable Items with Colour-Coded Active Indicators -->
+        <div class="divide-y divide-[#E6E8F0] border-y border-[#E6E8F0] reveal" id="why-accordion">
+          <!-- 01 Senior-Only Execution -->
+          <div class="accordion-item py-5 sm:py-6" data-open="true" data-accent="brand">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+              <div class="flex items-center gap-4">
+                <span class="accordion-badge text-xs font-bold text-white bg-brand border border-brand px-2.5 py-1 rounded-lg transition-colors">01</span>
+                <span class="text-[17.5px] sm:text-[19px] font-bold text-ink group-hover:text-brand transition-colors">
+                  Senior-Only Execution
+                </span>
+              </div>
+              <span class="accordion-toggle-circle w-8 h-8 rounded-full border border-brand bg-brand-light text-brand flex items-center justify-center transition-colors shrink-0 font-semibold text-base">
+                <span class="accordion-symbol">−</span>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="text-[15px] text-ink-secondary leading-relaxed pt-3.5 pl-12 pr-4">
+                  Every engagement is led directly by founding partners and principal designers—never handed off to junior layers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 Commercial-First Creative -->
+          <div class="accordion-item py-5 sm:py-6" data-open="false" data-accent="coral">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+              <div class="flex items-center gap-4">
+                <span class="accordion-badge text-xs font-bold text-coral bg-coral-light border border-coral-border px-2.5 py-1 rounded-lg transition-colors">02</span>
+                <span class="text-[17.5px] sm:text-[19px] font-bold text-ink group-hover:text-coral transition-colors">
+                  Commercial-First Creative
+                </span>
+              </div>
+              <span class="accordion-toggle-circle w-8 h-8 rounded-full border border-[#E6E8F0] text-ink-secondary group-hover:border-coral group-hover:text-coral flex items-center justify-center transition-colors shrink-0 font-semibold text-base">
+                <span class="accordion-symbol">+</span>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="text-[15px] text-ink-secondary leading-relaxed pt-3.5 pl-12 pr-4">
+                  Aesthetic craft is anchored in positioning, buyer psychology, and measurable pipeline conversion outcomes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 Speed Without Shortcuts -->
+          <div class="accordion-item py-5 sm:py-6" data-open="false" data-accent="emerald">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+              <div class="flex items-center gap-4">
+                <span class="accordion-badge text-xs font-bold text-emerald bg-emerald-light border border-emerald-border px-2.5 py-1 rounded-lg transition-colors">03</span>
+                <span class="text-[17.5px] sm:text-[19px] font-bold text-ink group-hover:text-emerald transition-colors">
+                  Speed Without Shortcuts
+                </span>
+              </div>
+              <span class="accordion-toggle-circle w-8 h-8 rounded-full border border-[#E6E8F0] text-ink-secondary group-hover:border-emerald group-hover:text-emerald flex items-center justify-center transition-colors shrink-0 font-semibold text-base">
+                <span class="accordion-symbol">+</span>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="text-[15px] text-ink-secondary leading-relaxed pt-3.5 pl-12 pr-4">
+                  Focused weekly sprints, live staging environments from day three, and rapid executive feedback loops.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 Built to Scale With You -->
+          <div class="accordion-item py-5 sm:py-6" data-open="false" data-accent="amber">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer group">
+              <div class="flex items-center gap-4">
+                <span class="accordion-badge text-xs font-bold text-amber-700 bg-amber-light border border-amber-border px-2.5 py-1 rounded-lg transition-colors">04</span>
+                <span class="text-[17.5px] sm:text-[19px] font-bold text-ink group-hover:text-amber transition-colors">
+                  Built to Scale With You
+                </span>
+              </div>
+              <span class="accordion-toggle-circle w-8 h-8 rounded-full border border-[#E6E8F0] text-ink-secondary group-hover:border-amber group-hover:text-amber flex items-center justify-center transition-colors shrink-0 font-semibold text-base">
+                <span class="accordion-symbol">+</span>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="text-[15px] text-ink-secondary leading-relaxed pt-3.5 pl-12 pr-4">
+                  We deliver tokenized design systems and modular architectures that empower your team long after launch.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PROCESS SECTION ==================== -->
+    <section id="process" class="py-20 sm:py-28 bg-surface-subtle border-y border-[#E6E8F0]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-emerald">OUR PROCESS</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-ink mt-2.5">
+            A Proven Process. One Connected System.
+          </h2>
+          <p class="text-[15.5px] text-ink-secondary leading-relaxed mt-3.5">
+            Structured into three focused phases designed to eliminate friction and deliver momentum.
+          </p>
+        </div>
+
+        <!-- 3 Connected Numbered Cards (01 Discover, 02 Craft, 03 Amplify) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+          <!-- 01 Discover -->
+          <div class="reveal relative overflow-hidden bg-white rounded-2xl border border-[#E6E8F0] p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-all duration-300">
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand to-fuchsia-600 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                01
+              </span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Phase One</span>
+            </div>
+            <h3 class="text-[21px] font-bold text-ink">Discover</h3>
+            <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-2.5">
+              Deep-dive stakeholder interviews, market audit, competitive positioning, and technical architecture roadmap.
+            </p>
+            <ul class="pt-5 mt-5 border-t border-[#ECEEF5] space-y-2 text-[13px] text-ink-secondary">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span>Brand &amp; Conversion Audit</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span>Category Positioning Blueprint</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand"></span>Information &amp; Funnel Architecture</li>
+            </ul>
+          </div>
+
+          <!-- 02 Craft -->
+          <div class="reveal relative overflow-hidden bg-white rounded-2xl border border-[#E6E8F0] p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-all duration-300">
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-coral to-amber text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                02
+              </span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-coral">Phase Two</span>
+            </div>
+            <h3 class="text-[21px] font-bold text-ink">Craft</h3>
+            <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-2.5">
+              Visual identity exploration, interactive wireframes, high-craft UI design, and conversion-focused copywriting.
+            </p>
+            <ul class="pt-5 mt-5 border-t border-[#ECEEF5] space-y-2 text-[13px] text-ink-secondary">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-coral"></span>Visual Identity &amp; Verbal Voice</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-coral"></span>High-Craft UI &amp; Motion Prototypes</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-coral"></span>Tokenized Design System</li>
+            </ul>
+          </div>
+
+          <!-- 03 Amplify -->
+          <div class="reveal relative overflow-hidden bg-white rounded-2xl border border-[#E6E8F0] p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-all duration-300">
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald to-cyan-500 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                03
+              </span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald">Phase Three</span>
+            </div>
+            <h3 class="text-[21px] font-bold text-ink">Amplify</h3>
+            <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-2.5">
+              Production engineering, QA &amp; performance tuning, analytics instrumentation, and post-launch growth optimization.
+            </p>
+            <ul class="pt-5 mt-5 border-t border-[#ECEEF5] space-y-2 text-[13px] text-ink-secondary">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Sub-Second Production Engineering</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Analytics &amp; Attribution Telemetry</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Continuous CRO &amp; Launch Support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ENGAGEMENT MODELS SECTION ==================== -->
+    <section id="pricing" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-brand">ENGAGEMENT MODELS</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-ink mt-2.5">
+            Flexible engagement models for every stage of growth.
+          </h2>
+          <p class="text-[15.5px] text-ink-secondary leading-relaxed mt-3.5">
+            Choose the structure that aligns with your roadmap, internal bandwidth, and growth velocity.
+          </p>
+        </div>
+
+        <!-- 3 Tinted Glass Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Sprint (Cyan-tinted accent) -->
+          <div class="reveal rounded-2xl bg-gradient-to-b from-cyan-50/85 to-white border border-cyan-200/80 p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-cyan-800 bg-cyan-100 px-2.5 py-1 rounded-md">
+                  01 · Sprint
+                </span>
+                <span class="text-xs font-semibold text-cyan-700">2–4 Weeks</span>
+              </div>
+              <h3 class="text-[22px] font-bold text-ink">Sprint</h3>
+              <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-2.5">
+                Fixed-scope 2–4 week brand or launch sprint engineered for high-velocity launches and immediate market traction.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-cyan-200/60 space-y-2.5 text-[13.5px] text-ink-secondary">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span>Fixed-scope 2–4 week brand or launch sprint</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span>Flagship landing page or visual refresh</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span>Direct senior partner execution</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-cyan-200/60">
+              <button onclick="openModal('brief', 'Sprint')" class="w-full py-3 px-4 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-[13.5px] font-semibold transition-colors cursor-pointer">
+                Get started →
+              </button>
+            </div>
+          </div>
+
+          <!-- Dedicated Partner (Indigo-Magenta featured accent) -->
+          <div class="reveal rounded-2xl bg-gradient-to-b from-brand-light via-fuchsia-50/70 to-white border-2 border-brand p-7 sm:p-8 shadow-card-hover transition-all duration-300 flex flex-col justify-between relative">
+            <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-gradient-to-r from-brand to-fuchsia-600 text-white text-[10.5px] font-bold tracking-wider uppercase shadow-sm">
+              MOST POPULAR
+            </span>
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-white bg-gradient-to-r from-brand to-fuchsia-600 px-2.5 py-1 rounded-md">
+                  02 · Dedicated Partner
+                </span>
+                <span class="text-xs font-semibold text-brand">Embedded Pod</span>
+              </div>
+              <h3 class="text-[22px] font-bold text-ink">Dedicated Partner</h3>
+              <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-2.5">
+                Embedded senior design &amp; growth pod working alongside your leadership team to ship brand, product, and CRO continuously.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-brand-border space-y-2.5 text-[13.5px] text-ink-secondary">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-brand text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span class="text-ink font-medium">Embedded senior design &amp; growth pod</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-brand text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span class="text-ink font-medium">Full-stack brand, web &amp; product shipping</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-brand text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span class="text-ink font-medium">Priority Slack access &amp; weekly executive syncs</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-brand-border">
+              <button onclick="openModal('brief', 'Dedicated Partner')" class="w-full py-3 px-4 rounded-lg bg-gradient-to-r from-brand to-fuchsia-600 hover:from-brand-hover hover:to-fuchsia-700 text-white text-[13.5px] font-semibold shadow-brand-glow transition-all cursor-pointer">
+                Get started →
+              </button>
+            </div>
+          </div>
+
+          <!-- Advisory & Audit (Emerald-tinted accent) -->
+          <div class="reveal rounded-2xl bg-gradient-to-b from-emerald-light/90 to-white border border-emerald-border p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md">
+                  03 · Advisory &amp; Audit
+                </span>
+                <span class="text-xs font-semibold text-emerald-700">Diagnostic</span>
+              </div>
+              <h3 class="text-[22px] font-bold text-ink">Advisory &amp; Audit</h3>
+              <p class="text-[14.5px] text-ink-secondary leading-relaxed mt-2.5">
+                Strategic UX, brand &amp; conversion roadmap delivering actionable architectural recommendations for your in-house team.
+              </p>
+              <ul class="mt-5 pt-5 border-t border-emerald-border/70 space-y-2.5 text-[13.5px] text-ink-secondary">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-emerald text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span>Strategic UX, brand &amp; conversion roadmap</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-emerald text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span>Full-funnel teardown &amp; positioning audit</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-emerald text-white flex items-center justify-center text-[10px] font-bold">✓</span>
+                  <span>Executive readout &amp; 90-day execution plan</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-emerald-border/70">
+              <button onclick="openModal('brief', 'Advisory & Audit')" class="w-full py-3 px-4 rounded-lg bg-emerald hover:opacity-90 text-white text-[13.5px] font-semibold transition-opacity cursor-pointer">
+                Get started →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. EDITORIAL INSIGHTS SECTION ==================== -->
+    <section id="insights" class="py-20 sm:py-28 bg-surface-subtle border-y border-[#E6E8F0]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-fuchsia-600">INSIGHTS</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-ink mt-2.5">
+            Insights Across Brand, Digital &amp; Growth.
+          </h2>
+          <p class="text-[15.5px] text-ink-secondary leading-relaxed mt-3.5">
+            Field notes, frameworks, and perspectives from our strategy and design leads.
+          </p>
+        </div>
+
+        <!-- 3 Editorial Article Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Article 1 -->
+          <article class="reveal group bg-white rounded-2xl border border-[#E6E8F0] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-[#EAE7E1]">
+              <img
+                src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1000&q=85"
+                alt="Minimalist brand typography and studio desk"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[10.5px] font-bold uppercase tracking-[0.12em] text-brand bg-brand-light px-2.5 py-1 rounded-md">
+                  BRAND STRATEGY · 6 MIN READ
+                </span>
+                <h3 class="text-[18.5px] font-bold text-ink leading-snug mt-3 group-hover:text-brand transition-colors">
+                  Why Category Leaders Invest in Brand Systems Before Scaling Paid Acquisition
+                </h3>
+                <p class="text-[14px] text-ink-secondary leading-relaxed mt-2">
+                  How cohesive visual and verbal positioning lowers CAC and compounds trust across every touchpoint.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-[#ECEEF5]">
+                <button onclick="openDetailModal('article', 0)" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-brand transition-colors cursor-pointer">
+                  <span>Read Article</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="reveal group bg-white rounded-2xl border border-[#E6E8F0] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-[#E5E7EB]">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85"
+                alt="High-velocity software and web engineering interface"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[10.5px] font-bold uppercase tracking-[0.12em] text-coral bg-coral-light px-2.5 py-1 rounded-md">
+                  DIGITAL PRODUCT · 5 MIN READ
+                </span>
+                <h3 class="text-[18.5px] font-bold text-ink leading-snug mt-3 group-hover:text-coral transition-colors">
+                  Designing High-Velocity Marketing Sites That Feel Like Flagship Software
+                </h3>
+                <p class="text-[14px] text-ink-secondary leading-relaxed mt-2">
+                  The architectural principles behind sub-second load times, tactile motion, and clear conversion paths.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-[#ECEEF5]">
+                <button onclick="openDetailModal('article', 1)" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-coral transition-colors cursor-pointer">
+                  <span>Read Article</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="reveal group bg-white rounded-2xl border border-[#E6E8F0] overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-[#E5E5E5]">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85"
+                alt="Architectural glass office corridor"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-[10.5px] font-bold uppercase tracking-[0.12em] text-emerald bg-emerald-light px-2.5 py-1 rounded-md">
+                  GROWTH SYSTEMS · 7 MIN READ
+                </span>
+                <h3 class="text-[18.5px] font-bold text-ink leading-snug mt-3 group-hover:text-emerald transition-colors">
+                  Bridging Brand Equity and Performance: A Modern B2B Growth Playbook
+                </h3>
+                <p class="text-[14px] text-ink-secondary leading-relaxed mt-2">
+                  Moving beyond vanity metrics to align executive storytelling with measurable pipeline velocity.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-[#ECEEF5]">
+                <button onclick="openDetailModal('article', 2)" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink group-hover:text-emerald transition-colors cursor-pointer">
+                  <span>Read Article</span>
+                  <span class="transition-transform group-hover:translate-x-1">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. DUAL CONVERSION CARDS ('LET'S WORK TOGETHER') ==================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-brand">LET’S WORK TOGETHER</span>
+          <h2 class="font-display text-[40px] sm:text-[50px] leading-[1.06] text-ink mt-2.5">
+            Let’s Build Something Worth Building.
+          </h2>
+          <p class="text-[15.5px] text-ink-secondary leading-relaxed mt-3.5">
+            Tell us about your goals, timeline, and what you’re looking to build next.
+          </p>
+        </div>
+
+        <!-- 3 Conversion Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Card 1: Start a Project (Violet-Indigo Card) -->
+          <div class="reveal rounded-2xl bg-gradient-to-br from-brand to-indigo-700 text-white p-7 sm:p-8 shadow-brand-glow flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </div>
+              <h3 class="text-[21px] font-bold text-white">Start a Project</h3>
+              <p class="text-[14.5px] text-white/85 leading-relaxed mt-2.5">
+                Have a clear scope or upcoming launch? Share your brief and we’ll respond with a tailored roadmap within 24 hours.
+              </p>
+            </div>
+            <div class="pt-7">
+              <button onclick="openModal('brief')" class="w-full py-3 px-5 rounded-lg bg-white text-brand hover:bg-brand-light text-[14px] font-bold shadow-sm transition-all cursor-pointer">
+                Submit Project Brief →
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Book a 30-Min Call (Coral-Amber Card) -->
+          <div class="reveal rounded-2xl bg-gradient-to-br from-coral to-amber text-white p-7 sm:p-8 shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center mb-5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3 class="text-[21px] font-bold text-white">Book a 30-Min Call</h3>
+              <p class="text-[14.5px] text-white/90 leading-relaxed mt-2.5">
+                Prefer to talk through ideas live? Schedule an introductory strategy session directly with a founding partner.
+              </p>
+            </div>
+            <div class="pt-7">
+              <button onclick="openModal('call')" class="w-full py-3 px-5 rounded-lg bg-white text-coral hover:bg-coral-light text-[14px] font-bold shadow-sm transition-all cursor-pointer">
+                Schedule Discovery Call →
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: What happens next Tinted Checklist Card with 4 Numbered Steps -->
+          <div class="reveal bg-brand-tint border border-brand-border rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold tracking-[0.15em] uppercase text-brand">TRANSPARENT ONBOARDING</span>
+              <h3 class="text-[21px] font-bold text-ink mt-1.5">What happens next</h3>
+
+              <ol class="mt-5 space-y-3.5 text-[13.5px]">
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-brand text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold">1</span>
+                  <span class="font-medium text-ink">Partner brief review within 24 hours</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-fuchsia-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold">2</span>
+                  <span class="font-medium text-ink">30-minute alignment &amp; goals deep-dive</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-coral text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold">3</span>
+                  <span class="font-medium text-ink">Custom scope, timeline &amp; investment proposal</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-emerald text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold">4</span>
+                  <span class="font-medium text-ink">Kickoff sprint &amp; live staging in 14 days</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-brand-border/80 flex items-center justify-between text-xs text-ink-secondary">
+              <span>Direct studio email:</span>
+              <button onclick="copyEmail()" class="font-bold text-brand hover:underline cursor-pointer">
+                hello@dunostudio.co
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12. FULL-BLEED ANIMATED MULTI-STOP PRISM CTA BANNER ==================== -->
+    <section class="relative overflow-hidden animated-prism-banner py-20 sm:py-24 text-white">
+      <div class="absolute -left-24 -top-24 w-80 h-80 rounded-full bg-white/[0.10] pointer-events-none"></div>
+      <div class="absolute -right-16 -bottom-28 w-96 h-96 rounded-full bg-white/[0.10] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center reveal">
+        <span class="inline-block text-[11px] font-bold tracking-[0.18em] uppercase text-white/85 mb-3">
+          READY WHEN YOU ARE
+        </span>
+        <h2 class="font-display text-[44px] sm:text-[58px] leading-[1.04] text-white">
+          Ready to Scale Your Systems?
+        </h2>
+        <p class="text-[16px] sm:text-[17.5px] text-white/90 leading-relaxed max-w-xl mx-auto mt-4">
+          Let’s align your brand, digital product, and growth engine into one cohesive system.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <button onclick="openModal('call')" class="px-7 py-3.5 rounded-lg bg-white text-brand hover:bg-brand-light font-semibold text-[14.5px] shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer">
+            Book a Call
+          </button>
+          <a href="#work" class="px-7 py-3.5 rounded-lg bg-white/12 hover:bg-white/22 border border-white/40 text-white font-semibold text-[14.5px] transition-all">
+            Explore Work
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 13. CLEAN MULTI-COLUMN FOOTER ==================== -->
+  <footer class="bg-white border-t border-[#E6E8F0] pt-16 pb-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[#ECEEF5]">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="#" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand via-fuchsia-600 to-coral flex items-center justify-center text-white">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M5 4.5h6.5a7.5 7.5 0 0 1 0 15H5v-15z" />
+                <circle cx="18" cy="6" r="1.6" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="text-[17px] font-bold tracking-tight text-ink">Duno Studio</span>
+          </a>
+          <p class="text-[14px] text-ink-secondary leading-relaxed max-w-sm">
+            Strategic brand, digital product, and growth studio partnering with ambitious companies worldwide to build category-defining systems.
+          </p>
+          <div class="pt-1">
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-light border border-brand-border text-brand text-[13.5px] font-bold hover:bg-brand hover:text-white transition-colors cursor-pointer">
+              <span>hello@dunostudio.co</span>
+              <span class="text-xs opacity-75">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ink mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-[13.5px] text-ink-secondary">
+            <li><a href="#services" class="hover:text-brand transition-colors">Services</a></li>
+            <li><a href="#work" class="hover:text-brand transition-colors">Work</a></li>
+            <li><a href="#about" class="hover:text-brand transition-colors">About</a></li>
+            <li><a href="#process" class="hover:text-brand transition-colors">Process</a></li>
+            <li><a href="#insights" class="hover:text-brand transition-colors">Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Services Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ink mb-4">Services</h4>
+          <ul class="space-y-2.5 text-[13.5px] text-ink-secondary">
+            <li><button onclick="openDetailModal('service', 0)" class="hover:text-brand transition-colors cursor-pointer">Brand &amp; Identity</button></li>
+            <li><button onclick="openDetailModal('service', 1)" class="hover:text-coral transition-colors cursor-pointer">Website &amp; Digital Experience</button></li>
+            <li><button onclick="openDetailModal('service', 2)" class="hover:text-emerald transition-colors cursor-pointer">Product Design &amp; UI/UX</button></li>
+            <li><button onclick="openDetailModal('service', 3)" class="hover:text-amber transition-colors cursor-pointer">Growth &amp; Acquisition</button></li>
+          </ul>
+        </div>
+
+        <!-- Social Links -->
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ink mb-4">Social</h4>
+          <ul class="space-y-2.5 text-[13.5px] text-ink-secondary">
+            <li><a href="#contact" class="hover:text-brand transition-colors">LinkedIn</a></li>
+            <li><a href="#contact" class="hover:text-brand transition-colors">X (Twitter)</a></li>
+            <li><a href="#contact" class="hover:text-brand transition-colors">Dribbble</a></li>
+            <li><a href="#contact" class="hover:text-brand transition-colors">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-ink-muted">
+        <p>© 2026 Duno Studio. All rights reserved.</p>
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hover:text-ink transition-colors">Privacy Policy</a>
+          <span>·</span>
+          <a href="#contact" class="hover:text-ink transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE PROJECT BRIEF / 30-MINUTE DISCOVERY CALL MODAL ==================== -->
+  <div id="action-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-[#E6E8F0] max-w-lg w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 prism-line"></div>
+      <button onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-surface-subtle hover:bg-surface-muted flex items-center justify-center text-ink-secondary hover:text-ink transition-colors cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-6">
+        <span id="modal-eyebrow" class="text-[11px] font-bold tracking-[0.16em] uppercase text-brand">START A PROJECT</span>
+        <h3 id="modal-title" class="font-display text-3xl sm:text-4xl text-ink mt-1">Tell Us About Your Vision</h3>
+        <p class="text-sm text-ink-secondary mt-1.5">A founding partner reviews every inquiry and responds within 24 hours.</p>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-surface-subtle border border-[#E6E8F0] mb-5">
+        <button type="button" id="tab-brief" onclick="switchModalTab('brief')" class="py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+          Submit Project Brief
+        </button>
+        <button type="button" id="tab-call" onclick="switchModalTab('call')" class="py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+          Schedule 30-Min Call
+        </button>
+      </div>
+
+      <form id="modal-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Full Name *</label>
+            <input type="text" required placeholder="Elena Rostova" class="w-full px-3.5 py-2.5 rounded-lg border border-[#E6E8F0] text-sm focus:outline-none focus:border-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Work Email *</label>
+            <input type="email" required placeholder="elena@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-[#E6E8F0] text-sm focus:outline-none focus:border-brand" />
+          </div>
+        </div>
+
+        <div id="brief-fields" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Engagement Model</label>
+            <select id="modal-engagement-select" class="w-full px-3.5 py-2.5 rounded-lg border border-[#E6E8F0] text-sm bg-white focus:outline-none focus:border-brand">
+              <option value="Sprint">Sprint (2–4 Weeks Fixed-Scope)</option>
+              <option value="Dedicated Partner" selected>Dedicated Partner (Embedded Pod)</option>
+              <option value="Advisory & Audit">Advisory &amp; Audit (Diagnostic Roadmap)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Goals, Scope &amp; Target Launch</label>
+            <textarea rows="3" placeholder="Tell us about your company, primary goals, and ideal launch timeline..." class="w-full px-3.5 py-2.5 rounded-lg border border-[#E6E8F0] text-sm focus:outline-none focus:border-brand"></textarea>
+          </div>
+        </div>
+
+        <div id="call-fields" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Preferred 30-Min Window</label>
+            <select class="w-full px-3.5 py-2.5 rounded-lg border border-[#E6E8F0] text-sm bg-white focus:outline-none focus:border-brand">
+              <option>Tomorrow — Morning (9:30 AM – 12:00 PM EST)</option>
+              <option>Tomorrow — Afternoon (1:30 PM – 4:30 PM EST)</option>
+              <option>Thursday — Morning (10:00 AM – 12:30 PM EST)</option>
+              <option>Next Week — Flexible</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">Company URL (Optional)</label>
+            <input type="text" placeholder="https://yourcompany.com" class="w-full px-3.5 py-2.5 rounded-lg border border-[#E6E8F0] text-sm focus:outline-none focus:border-brand" />
+          </div>
+        </div>
+
+        <button type="submit" id="modal-submit-btn" class="w-full py-3 rounded-lg bg-gradient-to-r from-brand to-fuchsia-600 hover:from-brand-hover hover:to-fuchsia-700 text-white font-semibold text-sm shadow-brand-glow transition-all cursor-pointer">
+          Submit Project Brief
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DETAIL MODAL (SERVICES / WORK / INSIGHTS) ==================== -->
+  <div id="detail-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-[#E6E8F0] max-w-xl w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 prism-line"></div>
+      <button onclick="closeDetailModal()" aria-label="Close detail" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-surface-subtle hover:bg-surface-muted flex items-center justify-center text-ink-secondary hover:text-ink transition-colors cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <span id="detail-tag" class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-light px-2.5 py-1 rounded-md">
+        CORE CAPABILITY
+      </span>
+      <h3 id="detail-title" class="font-display text-3xl sm:text-4xl text-ink mt-3">
+        Brand &amp; Identity
+      </h3>
+      <p id="detail-body" class="text-[15px] text-ink-secondary leading-relaxed mt-3">
+        Detailed description goes here.
+      </p>
+
+      <div id="detail-highlights" class="mt-5 p-4 rounded-2xl bg-surface-subtle border border-[#E6E8F0] space-y-2.5 text-sm text-ink">
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+        <button onclick="closeDetailModal()" class="px-5 py-2.5 rounded-lg border border-[#E6E8F0] text-xs font-semibold text-ink-secondary hover:text-ink cursor-pointer">
+          Close
+        </button>
+        <button onclick="closeDetailModal(); openModal('brief');" class="px-6 py-2.5 rounded-lg bg-gradient-to-r from-brand to-fuchsia-600 text-white text-xs font-semibold shadow-brand-glow cursor-pointer">
+          Start a Project →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-obsidian text-white px-5 py-3.5 rounded-xl shadow-2xl border border-white/15 text-sm font-medium">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Sticky Navbar Elevation on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 12) {
+        navbar.classList.add('shadow-hairline');
+      } else {
+        navbar.classList.remove('shadow-hairline');
+      }
+    }, { passive: true });
+
+    // 2. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 3. Why Duno Studio Interactive Accordion with Colour-Coded Active States
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const currentItem = trigger.closest('.accordion-item');
+        const isOpen = currentItem.getAttribute('data-open') === 'true';
+
+        document.querySelectorAll('.accordion-item').forEach(item => {
+          item.setAttribute('data-open', 'false');
+          const sym = item.querySelector('.accordion-symbol');
+          if (sym) sym.textContent = '+';
+        });
+
+        if (!isOpen) {
+          currentItem.setAttribute('data-open', 'true');
+          const sym = currentItem.querySelector('.accordion-symbol');
+          if (sym) sym.textContent = '−';
+        }
+      });
+    });
+
+    // 4. IntersectionObserver Scroll Reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 5. Project Brief & 30-Minute Discovery Call Modal
+    const actionModal = document.getElementById('action-modal');
+    const tabBrief = document.getElementById('tab-brief');
+    const tabCall = document.getElementById('tab-call');
+    const briefFields = document.getElementById('brief-fields');
+    const callFields = document.getElementById('call-fields');
+    const modalEyebrow = document.getElementById('modal-eyebrow');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubmitBtn = document.getElementById('modal-submit-btn');
+    const engagementSelect = document.getElementById('modal-engagement-select');
+
+    function switchModalTab(mode) {
+      if (mode === 'brief') {
+        tabBrief.classList.add('bg-white', 'text-ink', 'shadow-sm');
+        tabBrief.classList.remove('text-ink-secondary');
+        tabCall.classList.remove('bg-white', 'text-ink', 'shadow-sm');
+        tabCall.classList.add('text-ink-secondary');
+
+        briefFields.classList.remove('hidden');
+        callFields.classList.add('hidden');
+        modalEyebrow.textContent = 'START A PROJECT';
+        modalTitle.textContent = 'Tell Us About Your Vision';
+        modalSubmitBtn.textContent = 'Submit Project Brief';
+      } else {
+        tabCall.classList.add('bg-white', 'text-ink', 'shadow-sm');
+        tabCall.classList.remove('text-ink-secondary');
+        tabBrief.classList.remove('bg-white', 'text-ink', 'shadow-sm');
+        tabBrief.classList.add('text-ink-secondary');
+
+        callFields.classList.remove('hidden');
+        briefFields.classList.add('hidden');
+        modalEyebrow.textContent = 'BOOK A 30-MIN CALL';
+        modalTitle.textContent = 'Schedule Discovery Call';
+        modalSubmitBtn.textContent = 'Confirm 30-Min Call';
+      }
+    }
+
+    function openModal(mode = 'brief', presetEngagement = null) {
+      switchModalTab(mode);
+      if (presetEngagement && engagementSelect) {
+        engagementSelect.value = presetEngagement;
+      }
+      actionModal.classList.remove('hidden');
+      actionModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      actionModal.classList.add('hidden');
+      actionModal.classList.remove('flex');
+    }
+
+    actionModal.addEventListener('click', (e) => {
+      if (e.target === actionModal) closeModal();
+    });
+
+    document.getElementById('modal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeModal();
+      e.target.reset();
+      showToast('Received! A founding partner will respond within 24 hours.');
+    });
+
+    // 6. Detail Modal (Services, Case Studies, Insights)
+    const detailData = {
+      service: [
+        {
+          tag: '01 · BRAND & IDENTITY',
+          title: 'Brand & Identity',
+          body: 'Positioning, verbal identity, visual systems, and comprehensive brand guidelines built for category leadership.',
+          bullets: [
+            'Category Positioning & Executive Messaging Architecture',
+            'Custom Wordmark, Emblem, Typography & Colour Systems',
+            'Art Direction & Editorial Photography Guidelines',
+            'Living Digital Brand Portal for Internal Teams'
+          ]
+        },
+        {
+          tag: '02 · WEBSITE & DIGITAL EXPERIENCE',
+          title: 'Website & Digital Experience',
+          body: 'High-craft marketing websites, design systems, and interactive web applications engineered for speed and conversion.',
+          bullets: [
+            'Conversion-Engineered Flagship Marketing Websites',
+            'Bespoke Interactive Micro-Animations & Product Demos',
+            '98+ Lighthouse Performance & Technical SEO Architecture',
+            'Modular CMS Integration for Rapid Marketing Launches'
+          ]
+        },
+        {
+          tag: '03 · PRODUCT DESIGN & UI/UX',
+          title: 'Product Design & UI/UX',
+          body: 'User-centered SaaS interfaces, onboarding flows, and scalable component libraries that turn complex workflows intuitive.',
+          bullets: [
+            'End-to-End SaaS Application UI/UX & Prototyping',
+            'High-Activation Self-Serve Onboarding Flows',
+            'Tokenized Multi-Theme Figma Component Libraries',
+            'Developer-Ready Handoff & Design QA'
+          ]
+        },
+        {
+          tag: '04 · GROWTH & ACQUISITION',
+          title: 'Growth & Acquisition',
+          body: 'Performance landing pages, conversion rate optimization, and full-funnel growth systems that compound revenue.',
+          bullets: [
+            'Dedicated Paid & Organic Campaign Landing Systems',
+            'Funnel Telemetry, Heatmaps & A/B Conversion Testing',
+            'High-Velocity Ad Creative & Launch Collateral',
+            'Full-Funnel Attribution & Pipeline Reporting'
+          ]
+        }
+      ],
+      case: [
+        {
+          tag: 'B2B SAAS · WEB & PRODUCT',
+          title: 'Veloce Analytics',
+          body: 'Reimagined the core analytics platform and marketing site, driving +310% organic pipeline growth and a 4.2x conversion lift.',
+          bullets: [
+            '+310% organic pipeline growth & 4.2x demo conversion lift',
+            '98/100 Lighthouse performance score across flagship pages',
+            'Unified 150+ UI components across marketing and SaaS app'
+          ]
+        },
+        {
+          tag: 'AI INFRASTRUCTURE · BRAND & WEB',
+          title: 'Aether Cloud',
+          body: 'Built a category-defining brand identity and interactive documentation experience ahead of their $28M Series A.',
+          bullets: [
+            'Category-defining visual identity & 3D iridescent design system',
+            'Interactive developer documentation & live API sandbox',
+            'Supported executive positioning through $28M Series A raise'
+          ]
+        },
+        {
+          tag: 'CONSUMER D2C · IDENTITY & STOREFRONT',
+          title: 'Solis Botanicals',
+          body: 'Crafted packaging, art direction, and a headless storefront that doubled repeat customer retention.',
+          bullets: [
+            '2.0x repeat customer retention & +42% checkout conversion lift',
+            'Sustainable amber glass apothecary packaging & unboxing system',
+            'Sub-second headless storefront with guided regimen builder'
+          ]
+        }
+      ],
+      article: [
+        {
+          tag: 'BRAND STRATEGY · 6 MIN READ',
+          title: 'Why Category Leaders Invest in Brand Systems Before Scaling Paid Acquisition',
+          body: 'How cohesive visual and verbal positioning lowers CAC and compounds trust across every touchpoint.',
+          bullets: [
+            'Why undifferentiated paid spend hits diminishing returns early',
+            'Aligning category narrative with immediate visual credibility',
+            'How strong brand systems reduce enterprise sales cycle friction'
+          ]
+        },
+        {
+          tag: 'DIGITAL PRODUCT · 5 MIN READ',
+          title: 'Designing High-Velocity Marketing Sites That Feel Like Flagship Software',
+          body: 'The architectural principles behind sub-second load times, tactile motion, and clear conversion paths.',
+          bullets: [
+            'Replacing static brochures with interactive product storytelling',
+            'Designing tokenized systems that bridge marketing and product',
+            'Balancing editorial typography with high-intent conversion triggers'
+          ]
+        },
+        {
+          tag: 'GROWTH SYSTEMS · 7 MIN READ',
+          title: 'Bridging Brand Equity and Performance: A Modern B2B Growth Playbook',
+          body: 'Moving beyond vanity metrics to align executive storytelling with measurable pipeline velocity.',
+          bullets: [
+            'Structuring modular landing architectures for rapid experimentation',
+            'Connecting brand perception metrics directly to qualified pipeline',
+            'Building a repeatable quarterly launch rhythm for growth teams'
+          ]
+        }
+      ]
+    };
+
+    const detailModal = document.getElementById('detail-modal');
+    function openDetailModal(type, index) {
+      const item = detailData[type][index];
+      document.getElementById('detail-tag').textContent = item.tag;
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-body').textContent = item.body;
+
+      const highlightsEl = document.getElementById('detail-highlights');
+      highlightsEl.innerHTML = item.bullets.map(b => `
+        <div class="flex items-start gap-2.5">
+          <span class="w-4 h-4 rounded-full bg-brand-light text-brand flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">✓</span>
+          <span>${b}</span>
+        </div>
+      `).join('');
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+    }
+
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+
+    // 7. Escape Key Dismissal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeDetailModal();
+      }
+    });
+
+    // 8. One-Click Email Copy Toast
+    function copyEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'hello@dunostudio.co';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied hello@dunostudio.co to clipboard.');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+  </script>
+</body>
+</html>
